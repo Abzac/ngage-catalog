@@ -82,7 +82,7 @@ function drawPhotos(section,g){
  const display=node('div',null,'photo'),img=node('img');display.append(img);
  const nav=node('div',null,'navi'),idx=node('span'),credit=node('div',null,'credit');
  function paint(){const s=shots[photo];img.src=s.src;img.alt=g.name+' · '+tr('media')+' '+(photo+1);idx.textContent=(photo+1)+' / '+shots.length;
-  const label=language==='en'?s.credit.replace(/^Кадр из записи · /,'').replace(' · галерея N-Gage',''):s.credit;
+  const label=language==='en'?s.credit.replace('Кадр из записи · ','').replace(' · галерея N-Gage',' · N-Gage gallery').replace('JAVA Mobile Games / Ява Мобильные Игры','JAVA Mobile Games').replace('Снимок с твоей RG35XXSP','Captured on RG35XXSP').replace('Кадр из нашего раунда в эмуляторе на ПК','Round captured in the PC emulator').replace('Снимок с локальной карты в эмуляторе на ПК','Card captured in the PC emulator'):s.credit;
   credit.replaceChildren(s.url?link(label,s.url):node('span',label));if(s.terms)credit.append(document.createTextNode(' · '),link(tr('terms'),s.terms));}
  if(shots.length>1){for(const [d,key,sign] of [[-1,'prev','‹'],[1,'next','›']]){const b=node('button',sign);b.setAttribute('aria-label',tr(key));b.onclick=()=>{photo=(photo+d+shots.length)%shots.length;paint()};nav.append(b)}}
  nav.append(idx,credit);section.append(display,nav);paint();
