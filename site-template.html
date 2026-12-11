@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>N-Gage Game Guide</title>
+<style>
+:root{color-scheme:light;--ink:#172a27;--muted:#4e625c;--paper:#f6f5ee;--pane:#fffef9;--line:#c9d2c7;--green:#204d41;--hot:#b74729;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 "Segoe UI",Arial,sans-serif}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--green);text-underline-offset:.2em}button:focus-visible,input:focus-visible,a:focus-visible,select:focus-visible{outline:3px solid #c3512a;outline-offset:3px}
+.wrap{max-width:1220px;margin:auto;padding-inline:clamp(16px,4vw,55px)}header{border-top:5px solid var(--green);border-bottom:1px solid var(--line);background:var(--pane)}
+.head,.tbar,.links,.langs,.navi,.tags{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.head{justify-content:space-between;padding-block:22px}
+h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(25px,4vw,40px);font-weight:780;line-height:1.04;letter-spacing:-.05em}.langs{gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden}.langs button{border:0;background:transparent;padding:5px 12px;font:700 14px/1.5 var(--mono)}.langs [aria-pressed=true]{color:white;background:var(--green)}
+.tbar{padding-block:18px;gap:8px}.tbar input,.tbar select{height:41px;border-radius:6px;border:1px solid #aebfb2;background:var(--pane);padding-inline:10px}.tbar input{flex:1 1 180px;min-width:100px}.tbar select{max-width:100%}.count{margin-left:auto;color:var(--muted);font:14px var(--mono)}
+.columns{display:grid;grid-template-columns:minmax(205px,.8fr) minmax(0,2fr);align-items:start;gap:clamp(13px,3vw,34px);padding-bottom:20px}
+.list{background:var(--pane);border:1px solid var(--line);border-radius:9px;overflow:auto;max-height:calc(100vh - 180px);min-height:145px}.list button{display:block;width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid #e6e9df;border-left:4px solid transparent;padding:8px 12px;line-height:1.3}.list button:hover{background:#edf1e9}.list button[aria-current=true]{border-left-color:var(--hot);background:#dfeadf;color:#163d34;font-weight:700}
+article{background:var(--pane);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,34px);min-width:0}h2{font-size:clamp(29px,4.7vw,55px);line-height:1.04;letter-spacing:-.045em;overflow-wrap:anywhere}.genre{font:650 13px var(--mono);color:var(--green);margin-bottom:8px}article p{margin-block:12px;max-width:79ch}h3,summary{font-size:18px;font-weight:700}section,details{margin-top:19px;padding-top:14px;border-top:1px solid var(--line)}summary{cursor:pointer;color:var(--green)}.tags{gap:6px;margin-block:12px}.tags span{font-size:12px;background:#e6eee2;color:#234635;border:1px solid #cedcca;padding:2px 8px;border-radius:5px}.muted{color:var(--muted);font-size:14px}.links{gap:6px 15px;margin-top:8px}.links a,footer a{font-size:14px}.links button,.navi button{border:1px solid var(--line);border-radius:5px;padding:4px 11px;background:var(--pane);font-weight:600}
+.photo{background:#1d2925;border-radius:7px;display:grid;place-items:center;min-height:180px}.photo img{display:block;height:clamp(190px,32vh,325px);max-width:100%;object-fit:contain}.navi{margin-top:7px}.navi span{font:12px var(--mono);color:var(--muted)}.credit{margin-left:auto;max-width:75%;text-align:right;font-size:12px;overflow-wrap:anywhere}table{border-collapse:collapse;width:100%;line-height:1.3;margin-top:9px;font-size:14px}th,td{text-align:left;padding:6px;border-bottom:1px solid #dfe5da}th{color:var(--muted);font-size:12px}td:first-child{font-family:var(--mono);white-space:nowrap}code{overflow-wrap:anywhere;font-size:.88em}ul{padding-left:20px}
+footer{border-top:1px solid var(--line);padding-block:12px 26px;color:var(--muted)}footer .links{margin:3px 0}.empty{padding:10px;color:var(--muted)}
+iframe{border:0;border-radius:8px;width:100%;aspect-ratio:16/9;margin-top:12px}
+@media(max-width:680px){.head{padding-block:16px}.tbar{gap:7px;padding-block:12px}.tbar input{flex-basis:100%}.tbar select{max-width:64%;font-size:14px}.count{font-size:12px}.columns{grid-template-columns:minmax(0,1fr);gap:10px}.list{max-height:170px;min-height:42px}.credit{max-width:60%}article{scroll-margin:8px}.list button{padding-block:7px}}
+</style></head>
+<body><header><div class="wrap head"><h1 id="h"></h1><div class="langs"><button id="en" lang="en">EN</button><button id="ru" lang="ru">RU</button></div></div></header>
+<main class="wrap"><div class="tbar"><input id="q" type="search"><select id="genre"></select><select id="status"></select><span id="count" class="count" aria-live="polite"></span></div>
+<div class="columns"><nav class="list" id="list"></nav><article id="detail" tabindex="-1"></article></div></main>
+<footer><div class="wrap"><div id="downloads" class="links"></div></div></footer>
+<script id="library" type="application/json">__LIBRARY__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('library').textContent), games=data.games;
+const el=id=>document.getElementById(id);
+function node(tag,text,cls){const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;return n}
+function link(title,url){const a=node('a',title);a.href=url;return a}
+function option(value,text){return new Option(text,value)}
+const ui={
+ title:['N-Gage game guide','Игротека N-Gage'], search:['Find a game','Найти игру'],genres:['All genres','Все жанры'],
+ status:['Show games','Показать игры'], all:['All games','Все игры'], profile:['SP controls','С раскладкой SP'],
+ played:['Gameplay recorded on SP','Есть проверка в игре на SP'], layouts:['Card layouts','С раскладкой файлов карты'],
+ list:['Games','Игры'], none:['No matches','Совпадений нет'], installed:['Installed on the reference SP','Установлена на контрольной SP'],
+ controls:['RG35XXSP controls','Управление на RG35XXSP'], action:['Action','Действие'], guide:['Hold M and press Start for the in-game guide.','В игре удерживай M и нажми Start, чтобы открыть памятку.'],
+ hardware:['Observed on RG35XXSP','Что проверено на RG35XXSP'], recipe:['Card inventory','Состав карты'], files:['files on E','файлов на E'],
+ seeds:['initial files for C','начальных файлов для C'], apps:['Applications','Приложения'], library:['Files & downloads','Файлы для скачивания'],
+ media:['Gameplay','Игровые кадры'],prev:['Previous frame','Предыдущий кадр'],next:['Next frame','Следующий кадр'],
+ video:['Play source video','Открыть видеоплеер'], via:['Gameplay sources','Источники игровых кадров'], noProfile:['Per-game controls have not been documented here.','Индивидуальная раскладка в этом каталоге пока не описана.'],
+ keyZip:['28 SP control profiles','28 профилей управления SP'], db:['Bilingual catalog · JSON','Двуязычный каталог · JSON'],
+ recipeFile:['Card recipes · JSON','Рецепты карт · JSON'], dllFile:['DLL and EXE variants · JSON','Варианты DLL и EXE · JSON'],
+ readme:['Data format','Формат данных'], reference:['Reference handheld','Контрольная приставка'],local:['Local emulator capture','Кадр с локального эмулятора'],terms:['Usage terms','Условия использования'],
+ noPlay:['An on-device gameplay milestone has yet to be documented here.','В этой карточке пока не описан результат проверки внутри игры на приставке.']
+};
+let language='en';try{if(localStorage.getItem('ngage-library-language')==='ru')language='ru'}catch{}
+let selected=games.find(g=>g.id===location.hash.slice(1))?.id||games[0].id;
+let photo=0, shown=[];
+const tr=key=>ui[key][language==='en'?0:1], local=pair=>pair[language==='en'?0:1];
+function searchKey(s){return s.toLowerCase().normalize('NFKD').replace(/\p{M}/gu,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+function repaintChrome(){
+ document.documentElement.lang=language; document.title=el('h').textContent=tr('title');
+ for(const name of ['en','ru'])el(name).setAttribute('aria-pressed',String(name===language));
+ el('q').placeholder=tr('search');el('q').setAttribute('aria-label',tr('search'));
+ el('list').setAttribute('aria-label',tr('list'));el('genre').setAttribute('aria-label',tr('genres'));el('status').setAttribute('aria-label',tr('status'));
+ const genre=el('genre').value,status=el('status').value||'all';
+ const genres=new Map(games.map(g=>[g.genre[0],local(g.genre)]));
+ el('genre').replaceChildren(option('',tr('genres')),...[...genres].sort((a,b)=>a[1].localeCompare(b[1],language)).map(g=>option(...g)));el('genre').value=genre;
+ el('status').replaceChildren(...['all','profile','played','layouts'].map(s=>option(s,tr(s))));el('status').value=status;
+ const prefix=data.privateGallery?'N-Gage Community/':'./';
+ el('downloads').replaceChildren(...[['db','catalog.json'],['recipeFile','card-recipes.json'],['dllFile','module-variants.json'],['keyZip','keymaps.zip'],['readme','README.md']].map(([label,file])=>link(label==='keyZip'?tr('keyZip').replace('28',String(games.filter(g=>g.spProfile.length).length)):tr(label),prefix+file)));
+ const owner=location.hostname.match(/^([^.]+)\.github\.io$/i);
+ el('downloads').prepend(link('ngage-handheld · RG35XXSP',owner?'https://github.com/'+owner[1]+'/ngage-handheld':'../ngage-handheld/README.md'));
+}
+function drawList(){
+ const filter=el('status').value,genre=el('genre').value,query=searchKey(el('q').value).split(' ').filter(Boolean);
+ shown=games.filter(g=>(!genre||g.genre[0]===genre)&&(filter==='all'||filter==='profile'&&g.spProfile.length||filter==='played'&&g.observedPlay||filter==='layouts'&&g.layouts.length)&&query.every(t=>searchKey([g.name,g.search,...g.genre].join(' ')).includes(t)));
+ if(!shown.some(g=>g.id===selected)){selected=shown[0]?.id;photo=0}
+ el('count').textContent=shown.length+' / '+games.length;
+ const list=el('list');list.replaceChildren(...shown.map(g=>{
+  const b=node('button',g.name);b.setAttribute('aria-current',String(g.id===selected));b.onclick=()=>{
+   selected=g.id;photo=0;try{history.replaceState(null,'','#'+g.id)}catch{}
+   for(const other of list.querySelectorAll('button'))other.setAttribute('aria-current',String(other===b));
+   drawDetail();if(matchMedia('(max-width:680px)').matches)el('detail').focus();
+  };return b}));
+ if(!shown.length)list.append(node('p',tr('none'),'empty'));
+ drawDetail();
+}
+function drawPhotos(section,g){
+ const shots=g.photos||[];if(!shots.length)return;
+ const display=node('div',null,'photo'),img=node('img');display.append(img);
+ const nav=node('div',null,'navi'),idx=node('span'),credit=node('div',null,'credit');
+ function paint(){const s=shots[photo];img.src=s.src;img.alt=g.name+' · '+tr('media')+' '+(photo+1);idx.textContent=(photo+1)+' / '+shots.length;
+  const label=language==='en'?s.credit.replace(/^Кадр из записи · /,'').replace(' · галерея N-Gage',''):s.credit;
+  credit.replaceChildren(s.url?link(label,s.url):node('span',label));if(s.terms)credit.append(document.createTextNode(' · '),link(tr('terms'),s.terms));}
+ if(shots.length>1){for(const [d,key,sign] of [[-1,'prev','‹'],[1,'next','›']]){const b=node('button',sign);b.setAttribute('aria-label',tr(key));b.onclick=()=>{photo=(photo+d+shots.length)%shots.length;paint()};nav.append(b)}}
+ nav.append(idx,credit);section.append(display,nav);paint();
+}
+function drawMedia(host,g){
+ if(!g.photos?.length&&!g.mediaSources.length)return;
+ const section=node('section');section.append(node('h3',tr('media')));drawPhotos(section,g);
+ if(g.mediaSources.length){
+  const links=node('div',null,'links');links.setAttribute('aria-label',tr('via'));const counts=new Map();
+  for(const s of g.mediaSources){const index=(counts.get(s.site)||0)+1;counts.set(s.site,index);
+   const label=s.site+(g.mediaSources.filter(x=>x.site===s.site).length>1?' '+index:'');const a=link(label,s.url);if(s.title)a.title=s.title;links.append(a)}
+  const video=g.mediaSources.find(s=>s.site==='YouTube');
+  if(video&&!data.privateGallery&&location.protocol==='https:'){
+   const id=new URL(video.url).searchParams.get('v');
+   if(id&&/^[A-Za-z0-9_-]{11}$/.test(id)){const b=node('button',tr('video'));b.onclick=()=>{const f=node('iframe');f.title=g.name+' · YouTube';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.src='https://www.youtube-nocookie.com/embed/'+id;section.append(f);b.remove()};links.append(b)}
+  }
+  section.append(links)
+ }
+ host.append(section);
+}
+function drawDetail(){
+ const g=shown.find(item=>item.id===selected),host=el('detail');host.replaceChildren();host.hidden=!g;if(!g)return;
+ host.append(node('div',local(g.genre),'genre'),node('h2',g.name),node('p',local(g.description)));
+ const tags=node('div',null,'tags');if(g.tag)tags.append(node('span',local(g.tag)));if(g.referenceInstalled)tags.append(node('span',tr('installed')));if(tags.children.length)host.append(tags);
+ if(g.observedPlay){const p=node('p',null,'muted');p.append(node('strong',tr('hardware')+' · '),document.createTextNode(local(g.observedPlay)));host.append(p)}else if(g.referenceInstalled)host.append(node('p',tr('noPlay'),'muted'));
+ if(g.cover){const cover=node('img');cover.src=g.cover;cover.alt=g.name+' · cover';cover.width=112;host.append(cover)}
+ drawMedia(host,g);
+ if(g.spProfile.length){
+  const d=node('details'),table=node('table'),h=table.createTHead().insertRow();d.append(node('summary',tr('controls')),node('p',tr('guide'),'muted'));
+  for(const col of ['SP','Nokia',tr('action')])h.append(node('th',col));const body=table.createTBody();
+  const keys={up:'↑',down:'↓',left:'←',right:'→',star:'*',hash:'#',lsoft:'Left soft',rsoft:'Right soft',x:'OK',layer:'—'};
+  for(const [a,b,c] of g.spProfile){const row=body.insertRow();for(const t of [a,keys[b]||b,c])row.insertCell().textContent=t}
+  d.append(table);host.append(d)
+ }
+ if(g.layouts.length){const d=node('details');d.append(node('summary',tr('recipe')));for(const v of g.layouts){
+  const p=node('p');p.append(node('strong',v.label),document.createElement('br'),document.createTextNode(v.files+' '+tr('files')+(v.phoneSeeds?' · '+v.phoneSeeds+' '+tr('seeds'):'')));
+  if(v.apps.length){const ul=node('ul');for(const app of v.apps){const li=node('li');li.append(node('code',app.path+(app.uid3?' · '+app.uid3.toUpperCase():'')));ul.append(li)}d.append(p,ul)}else d.append(p)
+ }host.append(d)}
+}
+for(const name of ['en','ru'])el(name).onclick=()=>{language=name;try{localStorage.setItem('ngage-library-language',name)}catch{}repaintChrome();drawList()};
+el('q').oninput=drawList;el('genre').onchange=drawList;el('status').onchange=drawList;
+repaintChrome();drawList();
+</script></body></html>
