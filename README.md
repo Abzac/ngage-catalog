@@ -8,9 +8,17 @@ The companion [ngage-handheld](../../../ngage-handheld) project integrates this 
 
 ## Download game folders
 
+The [game catalog](https://abzac.github.io/ngage-catalog/) includes screenshots, controller profiles and empty game folders. Supply the game files from your own collection.
+
 The player release already includes the 28 prepared title folders. The guide also offers one ZIP per prepared game and a combined **Download all prepared game folders** link. Extract at the root of TF-1. Copy your original card files into `Roms/N-Gage/<title>/E/`; the APP belongs under `E/System/Apps/`. Each template includes an empty System directory, the cover and the existing RG35XXSP controls. Empty titles stay hidden on the handheld. The catalog also documents games without a prepared folder.
 
 For a local copy with working downloads run `python build_templates.py` and `python render_site.py` in this directory (Windows or Linux). In GitHub select **Settings → Pages → Source → GitHub Actions**. The Pages workflow builds the downloads and publishes the bilingual guide. Folder names are listed in `template-titles.json`. The editable TF-1 tree is in [Roms/N-Gage](Roms/N-Gage). Copy Roms to a card directly, or use the ZIP downloads built by Actions. Git keeps empty System directories using a harmless .gitkeep marker that the ZIP builder omits. The player builds from an exact catalog commit. Covers and gameplay images retain their original ownership. Credits are shown in the gallery when recorded.
+
+## Firmware and game files
+
+**Phone firmware.** The RG35XXSP player uses the same first-generation Nokia N-Gage (NEM-4) firmware for both emulators. The installer expects a file of **18,612,224 bytes**, MD5 `64a95a4a884cf4cc15a566b856603193`. Copy it to `N-Gage/sym.rom` on TF-1. You can reuse the file from an earlier installation or dump your own phone. The reference copy used for testing is the RetroBIOS file identified by NGVM. [SYM.ROM in RetroBIOS](https://github.com/Abdess/retrobios/blob/main/bios/Nokia/N-Gage/SYM.ROM) · [NGVM release notes](https://github.com/plasticbugs/n-gage/releases/tag/v1.4.1) · [How to dump your phone with EKA2L1's guide](https://eka2l1.github.io/quickstart/ngage/#obtaining-the-n-gage-system-rom)
+
+**Game files.** Copy the contents of an original game card or your backup into `Roms/N-Gage/<title>/E/`, keeping its `System` directory and libraries together. The 2020 Internet Archive collection is a reference for some first-generation game editions. Compatibility depends on the edition and its accompanying files. The handheld test table lists the titles and scenes we actually played. [2020 collection on Internet Archive](https://archive.org/details/ngagecrackedgamescollection) · [RG35XXSP gameplay tests](https://github.com/Abzac/ngage-handheld/blob/main/distribution/COMPATIBILITY.md#games-tested-on-the-rg35xxsp)
 
 ## What the entries mean
 
