@@ -61,5 +61,9 @@ if __name__ == '__main__':
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     data = json.loads((root / 'catalog.json').read_bytes())
+    titles = json.loads((root / 'template-titles.json').read_bytes())
+    for game in data['games']:
+        if game['id'] in titles:
+            game['templateFolder'] = titles[game['id']]
     template = (root / 'site-template.html').read_text('utf-8')
     write_atomic(root / 'index.html', render_page(template, data, args.approved_media))

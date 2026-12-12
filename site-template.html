@@ -18,7 +18,7 @@ iframe{border:0;border-radius:8px;width:100%;aspect-ratio:16/9;margin-top:12px}
 @media(max-width:680px){.head{padding-block:16px}.tbar{gap:7px;padding-block:12px}.tbar input{flex-basis:100%}.tbar select{max-width:64%;font-size:14px}.count{font-size:12px}.columns{grid-template-columns:minmax(0,1fr);gap:10px}.list{max-height:170px;min-height:42px}.credit{max-width:60%}article{scroll-margin:8px}.list button{padding-block:7px}}
 </style></head>
 <body><header><div class="wrap head"><h1 id="h"></h1><div class="langs"><button id="en" lang="en">EN</button><button id="ru" lang="ru">RU</button></div></div></header>
-<main class="wrap"><div class="tbar"><input id="q" type="search"><select id="genre"></select><select id="status"></select><span id="count" class="count" aria-live="polite"></span></div>
+<main class="wrap"><p class="links" id="player"></p><div class="tbar"><input id="q" type="search"><select id="genre"></select><select id="status"></select><span id="count" class="count" aria-live="polite"></span></div>
 <div class="columns"><nav class="list" id="list"></nav><article id="detail" tabindex="-1"></article></div></main>
 <footer><div class="wrap"><div id="downloads" class="links"></div></div></footer>
 <script id="library" type="application/json">__LIBRARY__</script>
@@ -61,7 +61,9 @@ function repaintChrome(){
  const prefix=data.privateGallery?'N-Gage Community/':'./';
  el('downloads').replaceChildren(...[['db','catalog.json'],['recipeFile','card-recipes.json'],['dllFile','module-variants.json'],['keyZip','keymaps.zip'],['readme','README.md']].map(([label,file])=>link(label==='keyZip'?tr('keyZip').replace('28',String(games.filter(g=>g.spProfile.length).length)):tr(label),prefix+file)));
  const owner=location.hostname.match(/^([^.]+)\.github\.io$/i);
- el('downloads').prepend(link('ngage-handheld · RG35XXSP',owner?'https://github.com/'+owner[1]+'/ngage-handheld':'../ngage-handheld/README.md'));
+ const player=owner?'https://github.com/'+owner[1]+'/ngage-handheld/releases/latest':'../ngage-handheld/README.md';
+ el('player').replaceChildren(link(local(['Install N-Gage on RG35XXSP','Установить N-Gage на RG35XXSP']),player),
+   link(local(['Download all prepared game folders','Скачать все готовые папки игр']),prefix+'downloads/N-Gage-game-folders.zip'));
 }
 function drawList(){
  const filter=el('status').value,genre=el('genre').value,query=searchKey(el('q').value).split(' ').filter(Boolean);
@@ -109,6 +111,11 @@ function drawDetail(){
  const tags=node('div',null,'tags');if(g.tag)tags.append(node('span',local(g.tag)));if(g.referenceInstalled)tags.append(node('span',tr('installed')));if(tags.children.length)host.append(tags);
  if(g.observedPlay){const p=node('p',null,'muted');p.append(node('strong',tr('hardware')+' · '),document.createTextNode(local(g.observedPlay)));host.append(p)}else if(g.referenceInstalled)host.append(node('p',tr('noPlay'),'muted'));
  if(g.cover){const cover=node('img');cover.src=g.cover;cover.alt=g.name+' · cover';cover.width=112;host.append(cover)}
+ if(g.templateFolder){
+  const download=node('p',null,'links');
+  download.append(link(local(['Download this game folder','Скачать папку этой игры']),'./downloads/'+encodeURIComponent(g.id)+'.zip'));
+  host.append(download,node('p',local(['Includes the cover and controls. Extract to TF-1 and copy your card files into ','Внутри обложка и раскладка. Распакуйте на TF-1 и скопируйте файлы своей карты в '])+'Roms/N-Gage/'+g.templateFolder+'/E/','muted'));
+ }
  drawMedia(host,g);
  if(g.spProfile.length){
   const d=node('details'),table=node('table'),h=table.createTHead().insertRow();d.append(node('summary',tr('controls')),node('p',tr('guide'),'muted'));

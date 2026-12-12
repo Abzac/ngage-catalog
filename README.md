@@ -2,9 +2,15 @@
 
 Open `index.html` in a browser. Select EN or RU, find a title, then open its controller table or card inventory. The same directory can be served as a static site. Gameplay links open the credited source. On HTTPS a video can also play through YouTube's standard embedded player after the reader clicks. Embedded playback depends on the uploader's settings.
 
-To edit and rebuild this edition, change `catalog.json` or `site-template.html` and run `python render_site.py` from the extracted archive. A normal build uses only Python's standard library and runs offline. Game files and the original collector's working directory are unnecessary. The optional `--approved-media manifest.json` argument adds reviewed images and uses Pillow for image validation.
+To edit and rebuild this edition, change `catalog.json` or `site-template.html` and run `python render_site.py` from this checkout. A normal build uses only Python's standard library and runs offline. Game files and the original collector's working directory are unnecessary. The optional `--approved-media manifest.json` argument adds reviewed images and uses Pillow for image validation.
 
 The companion [ngage-handheld](../../../ngage-handheld) project integrates this library on RG35XXSP. Game imagery belongs to its respective owners.
+
+## Download game folders
+
+The player release already includes the 28 prepared title folders. The guide also offers one ZIP per prepared game and a combined **Download all prepared game folders** link. Extract at the root of TF-1. Copy your original card files into `Roms/N-Gage/<title>/E/`; the APP belongs under `E/System/Apps/`. Each template includes an empty System directory, the cover and the existing RG35XXSP controls. Empty titles stay hidden on the handheld. The catalog also documents games without a prepared folder.
+
+For a local copy with working downloads run `python build_templates.py` and `python render_site.py` in this directory (Windows or Linux). In GitHub select **Settings → Pages → Source → GitHub Actions**. The Pages workflow builds the downloads and publishes the bilingual guide. Folder names are listed in `template-titles.json`. The catalog owns the templates; the handheld release pins a copy of the complete archive. Covers and gameplay images retain their original ownership. Credits are shown in the gallery when recorded.
 
 ## What the entries mean
 

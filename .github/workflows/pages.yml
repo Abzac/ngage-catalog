@@ -1,0 +1,36 @@
+name: Build catalog and game folders
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 render_site.py
+          python3 build_templates.py --out site/downloads
+          cp index.html README.md catalog.json card-recipes.json module-variants.json keymaps.zip site/
+          cp -r media site/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: N-Gage-game-folders
+          path: site/downloads/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
