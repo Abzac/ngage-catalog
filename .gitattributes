@@ -1,0 +1,2 @@
+*.keys text eol=lf
+*.png binary

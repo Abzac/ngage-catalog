@@ -7,6 +7,7 @@ import os
 import tempfile
 from pathlib import Path, PurePosixPath
 from urllib.parse import urlsplit
+from game_folders import game_folders
 
 
 def compact(value):
@@ -61,9 +62,20 @@ if __name__ == '__main__':
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     data = json.loads((root / 'catalog.json').read_bytes())
-    titles = json.loads((root / 'template-titles.json').read_bytes())
-    for game in data['games']:
-        if game['id'] in titles:
-            game['templateFolder'] = titles[game['id']]
+    games = {game['id']: game for game in data['games']}
+    folders = {}
+    for game_id, title, files in game_folders():
+        game = games[game_id]
+        rows = [line.split(None, 2) for line in files['controls.keys'].decode('utf-8-sig').splitlines()
+                if line.strip() and not line.lstrip().startswith('#')]
+        if any(len(row) != 3 for row in rows):
+            raise ValueError('Incomplete control binding for ' + title)
+        game['spProfile'] = rows
+        folders[game_id] = title
+    catalog_path = root / 'catalog.json'
+    if data != json.loads(catalog_path.read_bytes()):
+        write_atomic(catalog_path, json.dumps(data, ensure_ascii=False, indent=2) + '\n')
+    for game_id, title in folders.items():
+        games[game_id]['templateFolder'] = title
     template = (root / 'site-template.html').read_text('utf-8')
     write_atomic(root / 'index.html', render_page(template, data, args.approved_media))

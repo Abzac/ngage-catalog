@@ -1,0 +1,19 @@
+Up up Up
+Down down Down
+Left left Left
+Right right Right
+A 5 Fire
+B 7 Aim
+X 9 Reload
+Y 3 Jump / use
+L1 4 Strafe left
+R1 6 Strafe right
+L2 layer Extra actions
+R2 star Cycle weapon
+Select lsoft Left soft key
+Start rsoft Right soft key
+L2+X 2 Look up
+L2+B 8 Look down
+L2+Y 0 Change stance
+L2+A 1 Melee
+L2+R2 hash Map

@@ -39,7 +39,7 @@ const ui={
  seeds:['initial files for C','начальных файлов для C'], apps:['Applications','Приложения'], library:['Files & downloads','Файлы для скачивания'],
  media:['Gameplay','Игровые кадры'],prev:['Previous frame','Предыдущий кадр'],next:['Next frame','Следующий кадр'],
  video:['Play source video','Открыть видеоплеер'], via:['Gameplay sources','Источники игровых кадров'], noProfile:['Per-game controls have not been documented here.','Индивидуальная раскладка в этом каталоге пока не описана.'],
- keyZip:['28 SP control profiles','28 профилей управления SP'], db:['Bilingual catalog · JSON','Двуязычный каталог · JSON'],
+ db:['Bilingual catalog · JSON','Двуязычный каталог · JSON'],
  recipeFile:['Card recipes · JSON','Рецепты карт · JSON'], dllFile:['DLL and EXE variants · JSON','Варианты DLL и EXE · JSON'],
  readme:['Data format','Формат данных'], reference:['Reference handheld','Контрольная приставка'],local:['Local emulator capture','Кадр с локального эмулятора'],terms:['Usage terms','Условия использования'],
  noPlay:['An on-device gameplay milestone has yet to be documented here.','В этой карточке пока не описан результат проверки внутри игры на приставке.']
@@ -59,7 +59,7 @@ function repaintChrome(){
  el('genre').replaceChildren(option('',tr('genres')),...[...genres].sort((a,b)=>a[1].localeCompare(b[1],language)).map(g=>option(...g)));el('genre').value=genre;
  el('status').replaceChildren(...['all','profile','played','layouts'].map(s=>option(s,tr(s))));el('status').value=status;
  const prefix=data.privateGallery?'N-Gage Community/':'./';
- el('downloads').replaceChildren(...[['db','catalog.json'],['recipeFile','card-recipes.json'],['dllFile','module-variants.json'],['keyZip','keymaps.zip'],['readme','README.md']].map(([label,file])=>link(label==='keyZip'?tr('keyZip').replace('28',String(games.filter(g=>g.spProfile.length).length)):tr(label),prefix+file)));
+ el('downloads').replaceChildren(...[['db','catalog.json'],['recipeFile','card-recipes.json'],['dllFile','module-variants.json'],['readme','README.md']].map(([label,file])=>link(tr(label),prefix+file)));
  const owner=location.hostname.match(/^([^.]+)\.github\.io$/i);
  const player=owner?'https://github.com/'+owner[1]+'/ngage-handheld/releases/latest':'../ngage-handheld/README.md';
  el('player').replaceChildren(link(local(['Install N-Gage on RG35XXSP','Установить N-Gage на RG35XXSP']),player),

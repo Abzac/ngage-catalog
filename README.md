@@ -4,19 +4,19 @@ Open `index.html` in a browser. Select EN or RU, find a title, then open its con
 
 To edit and rebuild this edition, change `catalog.json` or `site-template.html` and run `python render_site.py` from this checkout. A normal build uses only Python's standard library and runs offline. Game files and the original collector's working directory are unnecessary. The optional `--approved-media manifest.json` argument adds reviewed images and uses Pillow for image validation.
 
-The companion [ngage-handheld](../../../ngage-handheld) project integrates this library on RG35XXSP. Game imagery belongs to its respective owners.
+The companion [ngage-handheld](../../../ngage-handheld) project integrates this library on RG35XXSP. The player includes [NGVM](../../../ngvm-libretro) with [Unicorn](../../../unicorn) and [EKA2L1](../../../eka2l1-libretro). Game imagery belongs to its respective owners.
 
 ## Download game folders
 
 The player release already includes the 28 prepared title folders. The guide also offers one ZIP per prepared game and a combined **Download all prepared game folders** link. Extract at the root of TF-1. Copy your original card files into `Roms/N-Gage/<title>/E/`; the APP belongs under `E/System/Apps/`. Each template includes an empty System directory, the cover and the existing RG35XXSP controls. Empty titles stay hidden on the handheld. The catalog also documents games without a prepared folder.
 
-For a local copy with working downloads run `python build_templates.py` and `python render_site.py` in this directory (Windows or Linux). In GitHub select **Settings → Pages → Source → GitHub Actions**. The Pages workflow builds the downloads and publishes the bilingual guide. Folder names are listed in `template-titles.json`. The catalog owns the templates; the handheld release pins a copy of the complete archive. Covers and gameplay images retain their original ownership. Credits are shown in the gallery when recorded.
+For a local copy with working downloads run `python build_templates.py` and `python render_site.py` in this directory (Windows or Linux). In GitHub select **Settings → Pages → Source → GitHub Actions**. The Pages workflow builds the downloads and publishes the bilingual guide. Folder names are listed in `template-titles.json`. The editable TF-1 tree is in [Roms/N-Gage](Roms/N-Gage). Copy Roms to a card directly, or use the ZIP downloads built by Actions. Git keeps empty System directories using a harmless .gitkeep marker that the ZIP builder omits. The player builds from an exact catalog commit. Covers and gameplay images retain their original ownership. Credits are shown in the gallery when recorded.
 
 ## What the entries mean
 
 - Each catalog ID identifies a title or a separately documented modification. The collection includes prototypes and related early Symbian titles. The number of entries is a count of this collection.
 - `referenceInstalled` records presence in the last captured RG35XXSP library. `observedPlay` names a specific on-device milestone where one has been annotated. A missing milestone means that this edition of the catalog has no documented result there. A completed level, an entire game and a button-profile test are different observations.
-- `spProfile` records the real device button, Nokia key and action caption. The English action captions match the guide on the handheld. Match a file in `keymaps.zip` by name to your own MMC. A blank profile means no individual control sheet has been recorded. Device profiles for analog sticks can be added independently.
+- `spProfile` records the real device button, Nokia key and action caption. The English action captions match the guide on the handheld. Edit `Roms/N-Gage/<title>/controls.keys` and run `python render_site.py` to refresh the published table. For a legacy MMC, copy the same profile to `Roms/N-Gage/Keys/<title>.keys`. The player already includes the prepared controls. A blank profile means no individual control sheet has been recorded. Device profiles for analog sticks can be added independently.
 - `description`, `genre`, `tag` and `observedPlay` contain English then Russian when present. `mediaSources` records original pages where gameplay can be viewed. Bundled illustrations live under media/. Each gallery retains its source credit. The two modified editions explicitly identify reference gameplay from the base game.
 
 ## Reconstructing a card from your own files

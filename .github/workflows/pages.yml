@@ -13,7 +13,7 @@ jobs:
       - run: |
           python3 render_site.py
           python3 build_templates.py --out site/downloads
-          cp index.html README.md catalog.json card-recipes.json module-variants.json keymaps.zip site/
+          cp index.html README.md catalog.json card-recipes.json module-variants.json site/
           cp -r media site/
       - uses: actions/upload-artifact@v4
         with:

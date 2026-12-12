@@ -1,0 +1,19 @@
+Up up Up
+Down down Down
+Left left Left
+Right right Right
+A 5 Right action
+B 7 Left action
+X 3 Use / pick up
+Y 1 Jump
+L1 4 Strafe left
+R1 6 Strafe right
+L2 layer Look and equipment
+R2 9 Map
+Select lsoft Left soft key
+Start rsoft Right soft key
+L2+X 2 Look up
+L2+B 8 Look down
+L2+Y star Cycle left action
+L2+A 0 Cycle right action
+L2+R2 hash Character

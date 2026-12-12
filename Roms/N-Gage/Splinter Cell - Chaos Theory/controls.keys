@@ -1,0 +1,25 @@
+B 7 Interact / reload
+Y 9 Change stance
+Select lsoft Select / OPSAT
+Start rsoft Back / resume / OPSAT
+Up up Up
+Down down Down
+Left left Left
+Right right Right
+A 5 Jump / use weapon
+X 1 Equip gadget or weapon
+L1 layer Camera on face buttons
+R1 layer Camera on D-pad
+L2 3 Cycle vision
+R2 star Inventory
+L1+X 2 Camera up / forward when aiming
+L1+B 8 Camera down / backward when aiming
+L1+Y 4 Camera left / strafe left
+L1+A 6 Camera right / strafe right
+R1+Up 2 Camera up / forward when aiming
+R1+Down 8 Camera down / backward when aiming
+R1+Left 4 Camera left / strafe left
+R1+Right 6 Camera right / strafe right
+L1+R1 0 Binoculars / zoom
+R1+R2 hash Toggle run / walk
+L1+L2 x Nokia OK
