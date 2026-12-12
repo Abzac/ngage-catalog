@@ -20,6 +20,10 @@ For a local copy with working downloads run `python build_templates.py` and `pyt
 
 **Game files.** Copy the contents of an original game card or your backup into `Roms/N-Gage/<title>/E/`, keeping its `System` directory and libraries together. The 2020 Internet Archive collection is a reference for some first-generation game editions. Compatibility depends on the edition and its accompanying files. The handheld test table lists the titles and scenes we actually played. [2020 collection on Internet Archive](https://archive.org/details/ngagecrackedgamescollection) · [RG35XXSP gameplay tests](https://github.com/Abzac/ngage-handheld/blob/main/distribution/COMPATIBILITY.md#games-tested-on-the-rg35xxsp)
 
+## Display frames for the RG35XXSP
+
+The optional pack includes Classic, QD Silver and QD Copper. Each frame has the N-Gage lettering below the game screen. After initial setup, extract the ZIP on your computer and copy its `N-Gage` folder to the root of TF-1. Open `BEZELS.md` in the ZIP for the steps to select a frame in RetroArch. [Download the three display frames (ZIP)](https://raw.githubusercontent.com/Abzac/ngage-catalog/main/bezels/N-Gage-optional-branded-frames.zip)
+
 ## What the entries mean
 
 - Each catalog ID identifies a title or a separately documented modification. The collection includes prototypes and related early Symbian titles. The number of entries is a count of this collection.

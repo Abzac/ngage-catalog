@@ -61,6 +61,9 @@ function repaintChrome(){
  const prefix=data.privateGallery?'N-Gage Community/':'./';
  el('downloads').replaceChildren(...[['db','catalog.json'],['recipeFile','card-recipes.json'],['dllFile','module-variants.json'],['readme','README.md']].map(([label,file])=>link(tr(label),prefix+file)));
  const owner=location.hostname.match(/^([^.]+)\.github\.io$/i);
+ const frames='bezels/N-Gage-optional-branded-frames.zip';
+ const frameUrl=owner?'https://raw.githubusercontent.com/'+owner[1]+'/ngage-catalog/main/'+frames:prefix+frames;
+ el('downloads').append(link(local(['Display frames for RG35XXSP · ZIP','Рамки для RG35XXSP · ZIP']),frameUrl));
  const player=owner?'https://github.com/'+owner[1]+'/ngage-handheld/releases/latest':'../ngage-handheld/README.md';
  el('player').replaceChildren(link(local(['Install N-Gage on RG35XXSP','Установить N-Gage на RG35XXSP']),player),
    link(local(['Download all prepared game folders','Скачать все готовые папки игр']),prefix+'downloads/N-Gage-game-folders.zip'));

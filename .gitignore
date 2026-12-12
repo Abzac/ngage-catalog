@@ -3,6 +3,7 @@
 __pycache__/
 
 *.zip
+!/bezels/N-Gage-optional-branded-frames.zip
 /Roms/N-Gage/*/E/*
 !/Roms/N-Gage/*/E/System/
 /Roms/N-Gage/*/E/System/*
