@@ -1,7 +1,8 @@
-"""Rebuild the N-Gage static guide from the published catalog. Python 3.9+."""
+"""Rebuild the N-Gage static guide from the published catalog. Python 3.8+."""
 import argparse
 import base64
 import hashlib
+import importlib
 import json
 import os
 import tempfile
@@ -33,7 +34,7 @@ def clean_path(value):
 
 def render_page(template, data, manifest=None):
     if manifest is not None:
-        from PIL import Image
+        image_module = importlib.import_module('PIL.Image')
         games = {g['id']: dict(g) for g in data['games']}
         data = dict(data, games=list(games.values()))
         for row in json.loads(manifest.read_bytes()):
@@ -45,8 +46,10 @@ def render_page(template, data, manifest=None):
             raw = filename.read_bytes()
             if hashlib.sha256(raw).hexdigest() != row['sha256']:
                 raise ValueError(f'Approved image has changed: {filename.name}')
-            with Image.open(filename) as im:
-                mime = {'PNG': 'image/png', 'JPEG': 'image/jpeg', 'WEBP': 'image/webp'}[im.format]
+            with image_module.open(filename) as im:
+                mime = {'PNG': 'image/png', 'JPEG': 'image/jpeg', 'WEBP': 'image/webp'}.get(im.format)
+                if mime is None:
+                    raise ValueError(f'Unsupported image format in {filename.name}: {im.format}')
                 im.verify()
             image = {'src': 'data:' + mime + ';base64,' + base64.b64encode(raw).decode('ascii'),
                      'credit': row['credit'], 'url': row['source'], 'terms': row['terms']}
@@ -78,4 +81,10 @@ if __name__ == '__main__':
     for game_id, title in folders.items():
         games[game_id]['templateFolder'] = title
     template = (root / 'site-template.html').read_text('utf-8')
-    write_atomic(root / 'index.html', render_page(template, data, args.approved_media))
+    try:
+        page = render_page(template, data, args.approved_media)
+    except ModuleNotFoundError as exc:
+        if exc.name != 'PIL':
+            raise
+        parser.error('--approved-media requires Pillow. Install it with: python -m pip install Pillow')
+    write_atomic(root / 'index.html', page)

@@ -2,7 +2,7 @@
 
 Open `index.html` in a browser. Select EN or RU, find a title, then open its controller table or card inventory. The same directory can be served as a static site. Gameplay links open the credited source. On HTTPS a video can also play through YouTube's standard embedded player after the reader clicks. Embedded playback depends on the uploader's settings.
 
-To edit and rebuild this edition, change `catalog.json` or `site-template.html` and run `python render_site.py` from this checkout. A normal build uses only Python's standard library and runs offline. Game files and the original collector's working directory are unnecessary. The optional `--approved-media manifest.json` argument adds reviewed images and uses Pillow for image validation.
+To edit and rebuild this edition, change `catalog.json` or `site-template.html` and run `python render_site.py` from this checkout. The page generator runs offline on Python 3.8 or newer using only the standard library. Game files and the original collector's working directory are unnecessary. The optional `--approved-media manifest.json` argument adds reviewed images and uses Pillow for image validation.
 
 The companion [ngage-handheld](../../../ngage-handheld) project integrates this library on RG35XXSP. The player includes [NGVM](../../../ngvm-libretro) with [Unicorn](../../../unicorn) and [EKA2L1](../../../eka2l1-libretro). Game imagery belongs to its respective owners.
 
